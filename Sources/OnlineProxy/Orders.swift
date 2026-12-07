@@ -19,6 +19,7 @@ public struct OrdersAPI: Sendable {
     /// Changes rotation intervals and auto-renewal; omitted (`nil`) fields keep their values.
     ///
     /// - Parameters:
+    ///   - id: Order id.
     ///   - rotateIpFreq: Minutes, 0–60; `0` — off.
     ///   - rotateCityFreq: Hours: 0, 2, 8, 12 or 24.
     ///   - prolongPeriod: ``ProlongPeriod/days(_:)`` turns auto-renewal on for that period,
@@ -69,8 +70,10 @@ public struct OrdersAPI: Sendable {
 
     /// Queues a recovery of a non-working private proxy. Poll it with ``recovery(_:)``.
     ///
-    /// - Parameter replaceAllowed: Allow replacing the equipment or the proxy (changes the credentials) when a
-    ///   reboot does not help.
+    /// - Parameters:
+    ///   - id: Order id.
+    ///   - replaceAllowed: Allow replacing the equipment or the proxy (changes the credentials) when a
+    ///     reboot does not help.
     public func recover(_ id: Int, replaceAllowed: Bool) async throws -> ProxyRecovery {
         try await requester.data(
             ProxyRecovery.self, "POST", "v1/orders/\(pathID(id))/recover",
@@ -85,6 +88,7 @@ public struct OrdersAPI: Sendable {
     /// Creates the order feedback, or updates it (`nil` fields keep their values).
     ///
     /// - Parameters:
+    ///   - id: Order id.
     ///   - rating: `true` — good, `false` — bad.
     ///   - review: 4–255 characters.
     public func feedback(_ id: Int, rating: Bool? = nil, review: String? = nil) async throws -> Feedback {

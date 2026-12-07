@@ -29,6 +29,9 @@ public struct SaleAPI: Sendable {
     /// What `count` purchases of the pool (`filters.type`, `period`, `price`) would get.
     ///
     /// - Parameters:
+    ///   - filters: Pool filters with a single `type`.
+    ///   - period: Days: 1, 7, 14 or 30.
+    ///   - price: A pool price.
     ///   - count: 1–10.
     ///
     /// Throws ``OnlineProxyError/api(_:)`` (400) when the pool has fewer than `count` proxies.
@@ -63,7 +66,10 @@ public struct SaleAPI: Sendable {
 
     /// E-mail notification once matching proxies are in stock. An identical open subscription is returned as is.
     ///
-    /// - Parameter period: `nil` = any period.
+    /// - Parameters:
+    ///   - filters: The proxies to wait for.
+    ///   - period: `nil` = any period.
+    ///   - email: Where to send the notification.
     ///
     /// Throws ``OnlineProxyError/api(_:)`` 400 while matching proxies are in stock,
     /// ``OnlineProxyError/rateLimit(_:retryAfter:)`` (no `retryAfter`) at 25 open subscriptions.
@@ -77,7 +83,9 @@ public struct SaleAPI: Sendable {
 
     /// Your deferred orders (not paginated).
     ///
-    /// - Parameter recent: `true` — only those updated within the last 30 minutes.
+    /// - Parameters:
+    ///   - status: Only deferred orders in this status; `nil` = any.
+    ///   - recent: `true` — only those updated within the last 30 minutes.
     public func deferredOrders(status: DeferredOrderStatus? = nil, recent: Bool? = nil) async throws
         -> [DeferredOrder]
     {

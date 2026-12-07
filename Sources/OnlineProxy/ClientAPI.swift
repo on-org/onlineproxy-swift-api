@@ -48,6 +48,7 @@ public struct ClientAPI: Sendable {
     /// Changes the automatic IP / city rotation frequency; `0` disables it. `nil` keeps the value.
     ///
     /// - Parameters:
+    ///   - id: Proxy id.
     ///   - rotateIpFreq: Minutes, 0–60.
     ///   - rotateCityFreq: Hours: 0, 2, 8, 12 or 24.
     ///
