@@ -36,7 +36,9 @@ for source in sources:
             if not re.search(r"\b(let|var)\s+id\b", block):
                 params.append("id: Int")
             name = re.sub(r"\W", "_", f"{source.stem}_{i}")
-            code = header + [f"func example_{name}({', '.join(params)}) async throws {{", *body, "}"]
+            # snippets bind results for the reader; mark them used so the build stays warning-free
+            used = [f"_ = {v}" for v in re.findall(r"^(?:let|var)\s+(\w+)", "\n".join(body), re.M)]
+            code = header + [f"func example_{name}({', '.join(params)}) async throws {{", *body, *used, "}"]
         (tests / f"{re.sub(r'[^A-Za-z0-9]', '_', source.name)}_{i}.swift").write_text("\n".join(code) + "\n")
         count += 1
 
@@ -59,4 +61,4 @@ let package = Package(
 )
 """)
 print(f"compiling {count} docs examples", flush=True)
-sys.exit(subprocess.call(["swift", "build", "--build-tests", "--package-path", str(out)]))
+sys.exit(subprocess.call(["swift", "build", "--build-tests", "-Xswiftc", "-warnings-as-errors", "--package-path", str(out)]))
